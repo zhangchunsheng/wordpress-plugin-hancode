@@ -1,0 +1,75 @@
+name: Package and release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install development dependencies
+        run: npm ci
+
+      - name: Compile development source
+        run: |
+          npm run format:check
+          npm run build
+
+      - name: Validate plugin entry points
+        run: |
+          php -l hancode.php
+          php -l uninstall.php
+
+      - name: Build plugin ZIP
+        id: package
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+
+          staging_dir="$(mktemp -d)"
+          trap 'rm -rf "$staging_dir"' EXIT
+
+          safe_tag="${TAG_NAME//\//-}"
+          archive="hancode-${safe_tag}.zip"
+
+          mkdir -p "$staging_dir/hancode"
+          cp -R admin assets build docs includes languages "$staging_dir/hancode/"
+          cp hancode.php uninstall.php README.md LICENSE "$staging_dir/hancode/"
+          if [[ -f readme.txt ]]; then
+            cp readme.txt "$staging_dir/hancode/"
+          fi
+
+          (
+            cd "$staging_dir"
+            zip -q -r "$GITHUB_WORKSPACE/$archive" hancode
+          )
+
+          unzip -t "$GITHUB_WORKSPACE/$archive"
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+          ARCHIVE: ${{ steps.package.outputs.archive }}
+        run: |
+          gh release create "$TAG_NAME" "$ARCHIVE" \
+            --title "$TAG_NAME" \
+            --generate-notes \
+            --verify-tag

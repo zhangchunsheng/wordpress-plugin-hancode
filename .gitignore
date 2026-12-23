@@ -1,0 +1,52 @@
+# Operating systems
+.DS_Store
+.DS_store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/*
+**/*.iml
+.spec-workflow/*
+
+# Logs and debug output
+**/*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.tas.php
+
+# Node.js development dependencies and caches
+node_modules/
+.npm/
+.eslintcache
+.stylelintcache
+
+# Test and coverage output
+coverage/
+.nyc_output/
+.phpunit.result.cache
+.phpunit.cache/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local release archives (GitHub Actions still uploads them)
+/hancode-*.zip
+
+# Project-specific exclusions
+**/huoshao/**
+**/template-huoshao.php
+cache/*
+!cache/index.html
+gutenberg/source
+**/**/*-dev.php
+assets/dist/setting/index.html
+assets/dist/setting/assets
+
+# build/, src/, package-lock.json and generated asset manifests are tracked.

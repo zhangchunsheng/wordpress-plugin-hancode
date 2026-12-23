@@ -1,0 +1,418 @@
+/* Hancode Packs — pack-specific styles only.
+   Sidebar, grid, list items, and buttons use the existing plugin styles
+   (hancode-items-sidebar, hancode-items-list-category, hancode-list-item,
+   hancode-button*) — no overrides needed there. */
+
+/* ===========================================================
+   Pack card icon + category badge (inside hancode-list-item)
+   =========================================================== */
+
+/* Installed-state indicator: subtle 3px green left accent strip. */
+.hancode-pack-list-item[data-installed="1"] {
+	border-left: 3px solid var(--hancode-notice-success-bg, #009966);
+}
+
+.hancode-pack-list-item .hancode-pack-head {
+	display: flex;
+	align-items: stretch;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+.hancode-pack-list-item .hancode-pack-head-text {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 4px;
+}
+.hancode-pack-list-item h3 {
+	margin: 0;
+}
+
+.hancode-pack-icon {
+	width: 48px;
+	min-height: 48px;
+	border-radius: 6px;
+	display: grid;
+	place-items: center;
+	flex-shrink: 0;
+	background: var(--hancode-background-highlight, #F6FAFF);
+	color: var(--hancode-color-primary, #3568B7);
+	align-self: stretch;
+}
+.hancode-pack-icon .dashicons {
+	font-size: 24px;
+	width: 24px;
+	height: 24px;
+	line-height: 1;
+}
+
+.hancode-pack-icon-lg {
+	width: 56px;
+	height: 56px;
+	min-height: 56px;
+	border-radius: 10px;
+}
+.hancode-pack-icon-lg .dashicons {
+	font-size: 30px;
+	width: 30px;
+	height: 30px;
+}
+
+.cat-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	background: var(--hancode-background-highlight, #F6FAFF);
+	color: var(--hancode-color-primary, #3568B7);
+	align-self: flex-start;
+	width: auto;
+}
+
+/* Snippet name chips below the title (max 2 + "+N more"). */
+.hancode-pack-snippets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 6px 0 10px;
+}
+.hancode-pack-snippet-chip {
+	display: inline-block;
+	max-width: 100%;
+	padding: 3px 8px;
+	border-radius: 4px;
+	border: 1px solid var(--hancode-border-color, #e5e7eb);
+	background: var(--hancode-background-gray, #f6f7f7);
+	color: var(--hancode-text-color-paragraph, #50575e);
+	font-size: 11.5px;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.hancode-pack-snippet-chip-more {
+	background: transparent;
+	border-color: transparent;
+	color: var(--hancode-text-color-highlight, #2271b1);
+}
+
+/* Pack card description (sits between the title row and the snippet chips). */
+.hancode-pack-desc {
+	margin: 0 0 10px;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--hancode-text-color-paragraph, #50575e);
+}
+
+/* Pack card footer — snippet chips on the left, button on the right, same row. */
+.hancode-pack-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 12px;
+}
+.hancode-pack-foot .hancode-pack-snippets {
+	margin: 0;
+	flex: 1;
+	min-width: 0;
+}
+.hancode-pack-foot .hancode-pack-actions {
+	flex-shrink: 0;
+}
+
+/* ----- NEW pill on the Packs tab button ----- */
+.hancode-library-tab-button .hancode-tab-new-pill {
+	display: inline-block;
+	margin-left: 6px;
+	font-size: 10px;
+	font-weight: 700;
+	color: #fff;
+	background: var(--hancode-color-primary, #3568B7);
+	padding: 2px 6px;
+	border-radius: 3px;
+	letter-spacing: 0.04em;
+	vertical-align: 2px;
+}
+
+/* ----- Danger variant on the secondary button (Remove pack) ----- */
+.hancode-button.hancode-button-danger {
+	color: var(--hancode-color-red, #DF2A35);
+	border-color: var(--hancode-color-red, #DF2A35);
+}
+.hancode-button.hancode-button-danger:hover {
+	background: var(--hancode-color-red, #DF2A35);
+	color: #fff;
+}
+
+/* ===========================================================
+   Detail view (post-install)
+   =========================================================== */
+
+.hancode-pack-detail-back {
+	display: inline-block;
+	margin: 0 0 16px;
+	font-size: 13px;
+	color: var(--hancode-text-color-highlight, #2271b1);
+	text-decoration: none;
+}
+.hancode-pack-detail-back:hover { text-decoration: underline; }
+
+.hancode-pack-detail {
+	background: var(--hancode-background-white, #fff);
+	border: 1px solid var(--hancode-border-color, #dcdcde);
+	border-radius: 4px;
+	padding: 24px;
+}
+.hancode-detail-desc {
+	margin: 0 0 16px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--hancode-text-color-paragraph, #50575e);
+}
+.hancode-detail-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 16px;
+}
+
+.hancode-detail-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin-bottom: 22px;
+}
+.hancode-detail-head .info { flex: 1; min-width: 0; }
+.hancode-detail-head h2 {
+	margin: 0 0 6px;
+	font-size: var(--hancode-font-size-xl, 22px);
+	font-weight: 600;
+	color: var(--hancode-text-color-heading, #1d2327);
+}
+.hancode-detail-head .meta-row {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	font-size: var(--hancode-font-size-s, 14px);
+	color: var(--hancode-text-color-paragraph, #646970);
+}
+.hancode-detail-head .meta-row .dot {
+	width: 3px; height: 3px;
+	border-radius: 50%;
+	background: var(--hancode-border-color, #c3c4c7);
+}
+.hancode-detail-head .cat-name {
+	font-weight: 600;
+	color: var(--hancode-text-color-highlight, #2271b1);
+}
+
+/* Snippets card */
+.hancode-snippets-card {
+	background: #fff;
+	border: 1px solid var(--hancode-border-color, #dcdcde);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.hancode-snippets-card .head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	background: var(--hancode-background-gray, #f8f8f8);
+	border-bottom: 1px solid var(--hancode-border-color, #dcdcde);
+}
+.hancode-snippets-card .head h3 {
+	margin: 0;
+	font-size: var(--hancode-font-size-s, 14px);
+	font-weight: 600;
+	color: var(--hancode-text-color-heading, #1d2327);
+}
+.hancode-snippets-card .head .meta {
+	font-size: 12px;
+	color: var(--hancode-text-color-paragraph, #646970);
+}
+
+.hancode-snippet-row {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border-bottom: 1px solid var(--hancode-border-color, #dcdcde);
+}
+.hancode-snippet-row:last-child { border-bottom: 0; }
+.hancode-snippet-row .toggle-wrap { flex-shrink: 0; }
+.hancode-snippet-row .snippet-info { flex: 1; min-width: 0; }
+.hancode-snippet-row h5 {
+	margin: 0 0 2px;
+	font-size: var(--hancode-font-size-s, 14px);
+	font-weight: 600;
+	color: var(--hancode-text-color-heading, #1d2327);
+}
+.hancode-snippet-row .actions { flex-shrink: 0; }
+.hancode-snippet-row.is-inactive h5 { color: #8c8f94; }
+
+/* Hint shown on options flagged as needing personalization on the library. */
+.hancode-snippet-personalize-note {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 2px;
+	font-size: var(--hancode-font-size-xs, 12px);
+	color: #b26200;
+}
+.hancode-snippet-personalize-note .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+}
+
+/* Note shown when a snippet is shared with (also part of) another pack. */
+.hancode-snippet-shared-note {
+	display: block;
+	margin-top: 2px;
+	font-size: var(--hancode-font-size-xs, 12px);
+	color: var(--hancode-text-color-paragraph, #646970);
+}
+
+/* Toggle switch */
+.hancode-toggle {
+	width: 36px; height: 20px;
+	border-radius: 999px;
+	background: #c3c4c7;
+	position: relative;
+	cursor: pointer;
+	transition: background 150ms ease;
+	flex-shrink: 0;
+}
+.hancode-toggle::after {
+	content: "";
+	position: absolute;
+	top: 2px; left: 2px;
+	width: 16px; height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.hancode-toggle.is-on { background: var(--hancode-color-primary, #3568B7); }
+.hancode-toggle.is-on::after { transform: translateX(16px); }
+
+/* ===========================================================
+   Install confirmation modal (renamed to hancode-rmodal-* to
+   avoid colliding with the existing .hancode-modal class in
+   src/admin/modal.css which is display:none by default).
+   =========================================================== */
+
+.hancode-rmodal-backdrop {
+	position: fixed; inset: 0;
+	background: rgba(16, 24, 40, 0.45);
+	display: grid;
+	place-items: center;
+	z-index: 100000;
+}
+.hancode-rmodal {
+	background: #fff;
+	border-radius: 6px;
+	width: 520px;
+	max-width: calc(100vw - 40px);
+	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.25);
+	overflow: hidden;
+}
+.hancode-rmodal-head {
+	padding: 18px 20px 12px;
+	border-bottom: 1px solid var(--hancode-border-color, #f0f0f1);
+}
+.hancode-rmodal-head h3 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--hancode-text-color-heading, #1d2327);
+}
+.hancode-rmodal-head .sub {
+	margin-top: 4px;
+	font-size: 12px;
+	color: var(--hancode-text-color-paragraph, #646970);
+}
+
+.hancode-rmodal-body { padding: 16px 20px; }
+.hancode-rmodal-body .js-hancode-rmodal-lead {
+	margin: 0 0 12px;
+	font-size: 13px;
+	color: var(--hancode-text-color-paragraph, #50575e);
+}
+.hancode-rmodal-body .hancode-checklist {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border: 1px solid var(--hancode-border-color, #f0f0f1);
+	border-radius: 4px;
+	overflow: hidden;
+}
+.hancode-rmodal-body .hancode-check-row {
+	padding: 9px 14px;
+	font-size: 13px;
+	border-bottom: 1px solid var(--hancode-border-color, #f0f0f1);
+}
+.hancode-rmodal-body .hancode-check-row:last-child { border-bottom: 0; }
+.hancode-rmodal-body .hancode-check-row.pending .label-name { color: #8c8f94; }
+.hancode-rmodal-body .hancode-check-row.active { background: #f6faff; }
+.hancode-rmodal-body .hancode-check-row.done { color: var(--hancode-text-color-heading, #1d2327); }
+
+.hancode-rmodal-body .hancode-progress-track {
+	height: 4px;
+	background: #f0f0f1;
+	border-radius: 999px;
+	margin: 14px 0 6px;
+	overflow: hidden;
+}
+.hancode-rmodal-body .hancode-progress-fill {
+	height: 100%;
+	background: var(--hancode-color-primary, #3568B7);
+	transition: width 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hancode-rmodal-body .hancode-progress-label {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+	color: var(--hancode-text-color-paragraph, #646970);
+}
+
+.hancode-rmodal-body .hancode-success-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 24px 16px 8px;
+}
+.hancode-rmodal-body .hancode-success-state[hidden] {
+	display: none;
+}
+.hancode-rmodal-body .hancode-success-state .hancode-icon-checkmark {
+	margin-bottom: 14px;
+}
+.hancode-rmodal-body .hancode-success-state h4 {
+	margin: 0 0 6px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--hancode-text-color-heading, #1d2327);
+}
+.hancode-rmodal-body .hancode-success-state p {
+	margin: 0;
+	max-width: 340px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--hancode-text-color-paragraph, #50575e);
+}
+
+.hancode-rmodal-foot {
+	padding: 12px 20px 16px;
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	border-top: 1px solid var(--hancode-border-color, #f0f0f1);
+	background: var(--hancode-background-gray, #fafafa);
+}

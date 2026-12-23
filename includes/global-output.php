@@ -53,6 +53,32 @@ function hancode_global_frontend_body() {
 }
 
 /**
+ * Normalize global script code, including legacy entity-encoded values.
+ *
+ * @param string $code Raw or entity-encoded script code.
+ *
+ * @return string
+ */
+function hancode_normalize_global_script( $code ) {
+	$code = wp_unslash( $code );
+
+	// Decode legacy values only when the whole code block was escaped. Raw code
+	// may intentionally contain entities inside JavaScript strings or markup.
+	if (
+		false === strpos( $code, '<' ) &&
+		(
+			false !== stripos( $code, '&#60;' ) ||
+			false !== stripos( $code, '&#x3c;' ) ||
+			false !== stripos( $code, '&lt;' )
+		)
+	) {
+		$code = html_entity_decode( $code, ENT_QUOTES, 'UTF-8' );
+	}
+
+	return $code;
+}
+
+/**
  * Output everything through this function to get a chance to apply some checks.
  *
  * @param string $option_name The option name to grab data from.
@@ -74,5 +100,5 @@ function hancode_global_script_output( $option_name ) {
 		return;
 	}
 
-	echo wp_unslash( $code );  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo hancode_normalize_global_script( $code );  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 }

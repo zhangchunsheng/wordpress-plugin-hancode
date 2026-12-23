@@ -137,7 +137,7 @@ class Hancode_Review {
 			</p>
 		</div>
 		<div class="hancode-review-step hancode-review-step-3" style="display: none">
-			<p><?php esc_html_e( 'That\'s awesome! Could you please do us a BIG favor and give it a 5-star rating on WordPress to help us spread the word and boost our motivation?', 'hancode' ); ?></p>
+			<p><?php esc_html_e( 'That\'s awesome! Could you please do us a BIG favor and give it a 5-star rating on wp-theme.luomor.com to help us spread the word and boost our motivation?', 'hancode' ); ?></p>
 			<p>
 				<a href="https://wp-theme.luomor.com/" class="hancode-notice-dismiss hancode-review-out" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Give Feedback', 'hancode' ); ?></a>&nbsp;&bull;&nbsp;<a href="#" class="hancode-notice-dismiss" rel="noopener noreferrer"><?php esc_html_e( 'No thanks', 'hancode' ); ?></a><br>
 			</p>
@@ -189,8 +189,8 @@ class Hancode_Review {
 		if ( ! empty( $current_screen->id ) && strpos( $current_screen->id, 'hancode' ) !== false ) {
 			$url  = 'https://wp-theme.luomor.com/';
 			$text = sprintf(
-				wp_kses( /* translators: $1$s - Hancode plugin name; $2$s - WP.org review link; $3$s - WP.org review link. */
-					__( 'Please rate %1$s <a href="%2$s" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%3$s" target="_blank" rel="noopener">WordPress.org</a> to help us spread the word. Thank you from the Hancode team!', 'hancode' ),
+				wp_kses( /* translators: $1$s - Hancode plugin name; $2$s - review link; $3$s - review link. */
+					__( 'Please rate %1$s <a href="%2$s" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733;</a> on <a href="%3$s" target="_blank" rel="noopener">wp-theme.luomor.com</a> to help us spread the word. Thank you from the Hancode team!', 'hancode' ),
 					array(
 						'a' => array(
 							'href'   => array(),
